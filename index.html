@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header Navigation -->
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <a href="index.html">📰 NewsHub</a>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#" onclick="filterByCategory('ICT'); return false;">ICT</a></li>
+          <li><a href="#" onclick="filterByCategory('Nature'); return false;">Nature</a></li>
+          <li><a href="#" onclick="filterByCategory('Technology'); return false;">Technology</a></li>
+          <li><a href="admin-login.html" class="admin-btn">Admin</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Welcome to NewsHub</h1>
+    <p>Your trusted source for news across technology, nature, and ICT industries</p>
+  </section>
+
+  <!-- Main Content -->
+  <main>
+    <div class="container">
+      <!-- Filter Section -->
+      <div class="filter-section">
+        <button class="filter-btn" data-category="all" onclick="filterByCategory('all')">All Posts</button>
+        <button class="filter-btn" data-category="ICT" onclick="filterByCategory('ICT')">ICT</button>
+        <button class="filter-btn" data-category="Nature" onclick="filterByCategory('Nature')">Nature</button>
+        <button class="filter-btn" data-category="Technology" onclick="filterByCategory('Technology')">Technology</button>
+      </div>
+
+      <!-- Posts Grid -->
+      <div class="grid" id="posts-container">
+        <!-- Posts will be inserted here by JavaScript -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 NewsHub. All rights reserved.</p>
+    <p>A modern news website for technology, nature, and ICT news.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

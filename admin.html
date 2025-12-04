@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - NewsHub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header Navigation -->
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <a href="index.html">📰 NewsHub</a>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#" style="color: #ccc; cursor: not-allowed;">Admin Panel</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Admin Content -->
+  <main>
+    <div class="admin-container">
+      <!-- Admin Header -->
+      <div class="admin-header">
+        <h1>📋 Admin Panel</h1>
+        <button class="logout-btn" id="logout-btn">Logout</button>
+      </div>
+
+      <!-- Admin Sections -->
+      <div class="admin-sections">
+        <!-- Publish New Post Section -->
+        <div class="admin-section">
+          <h2>📝 Publish New Post</h2>
+          <form id="publish-form" class="publish-form">
+            <div class="form-group">
+              <label for="post-title">Post Title</label>
+              <input type="text" id="post-title" name="title" required placeholder="Enter post title">
+            </div>
+
+            <div class="form-group">
+              <label for="post-category">Category</label>
+              <select id="post-category" name="category" required>
+                <option value="">Select a category</option>
+                <option value="ICT">ICT</option>
+                <option value="Nature">Nature</option>
+                <option value="Technology">Technology</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="post-image">Image URL</label>
+              <input type="url" id="post-image" name="image" required placeholder="https://example.com/image.jpg">
+            </div>
+
+            <div class="form-group">
+              <label for="post-description">Short Description</label>
+              <textarea id="post-description" name="description" required placeholder="Enter a short description for the card preview"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="post-content">Full Content</label>
+              <textarea id="post-content" name="content" required placeholder="Enter the full article content. Use empty lines to separate paragraphs."></textarea>
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+              <button type="submit" class="btn btn-primary" style="flex: 1;">Publish Post</button>
+              <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="cancelEdit()">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Existing Posts Section -->
+        <div class="admin-section">
+          <h2>📚 Existing Posts</h2>
+          <div style="overflow-x: auto;">
+            <table class="posts-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="posts-table-body">
+                <!-- Posts will be inserted here by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistics Section -->
+      <div class="admin-section" style="grid-column: 1 / -1;">
+        <h2>📊 Dashboard Statistics</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+          <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: var(--shadow); text-align: center;">
+            <div style="font-size: 2rem; font-weight: 700; color: var(--accent-color);" id="total-posts">0</div>
+            <div style="color: var(--text-light); margin-top: 0.5rem;">Total Posts</div>
+          </div>
+          <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: var(--shadow); text-align: center;">
+            <div style="font-size: 2rem; font-weight: 700; color: #007bff;" id="ict-posts">0</div>
+            <div style="color: var(--text-light); margin-top: 0.5rem;">ICT Posts</div>
+          </div>
+          <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: var(--shadow); text-align: center;">
+            <div style="font-size: 2rem; font-weight: 700; color: #28a745;" id="nature-posts">0</div>
+            <div style="color: var(--text-light); margin-top: 0.5rem;">Nature Posts</div>
+          </div>
+          <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: var(--shadow); text-align: center;">
+            <div style="font-size: 2rem; font-weight: 700; color: #ffc107;" id="tech-posts">0</div>
+            <div style="color: var(--text-light); margin-top: 0.5rem;">Technology Posts</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 NewsHub Admin Panel. All rights reserved.</p>
+    <p>You are logged in as Administrator.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+  <script src="admin.js"></script>
+  <script>
+    /**
+     * Updates statistics dashboard with post counts
+     */
+    function updateStatistics() {
+      const posts = getAllPosts();
+      const totalPosts = posts.length;
+      const ictPosts = posts.filter(p => p.category === 'ICT').length;
+      const naturePosts = posts.filter(p => p.category === 'Nature').length;
+      const techPosts = posts.filter(p => p.category === 'Technology').length;
+
+      document.getElementById('total-posts').textContent = totalPosts;
+      document.getElementById('ict-posts').textContent = ictPosts;
+      document.getElementById('nature-posts').textContent = naturePosts;
+      document.getElementById('tech-posts').textContent = techPosts;
+    }
+
+    // Update statistics on load and after any changes
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', updateStatistics);
+    } else {
+      updateStatistics();
+    }
+
+    // Update statistics when posts change
+    const originalLoadPostsTable = loadPostsTable;
+    loadPostsTable = function() {
+      originalLoadPostsTable();
+      updateStatistics();
+    };
+  </script>
+</body>
+</html>

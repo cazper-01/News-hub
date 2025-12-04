@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - NewsHub</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary-color) 0%, #2a2a2a 100%);
+    }
+
+    .login-card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      padding: 3rem;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .login-card h1 {
+      text-align: center;
+      margin-bottom: 0.5rem;
+      color: var(--primary-color);
+    }
+
+    .login-card .subtitle {
+      text-align: center;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .login-form .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .login-form button {
+      width: 100%;
+    }
+
+    .login-error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+      padding: 1rem;
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+      display: none;
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .back-link a {
+      color: var(--accent-color);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-link a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 2rem;
+        margin: 1rem;
+      }
+
+      .login-card h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-card">
+      <h1>🔒 Admin Login</h1>
+      <p class="subtitle">Enter your credentials to access the admin panel</p>
+
+      <!-- Error Message -->
+      <div class="login-error" id="error-message"></div>
+
+      <!-- Login Form -->
+      <form class="login-form" id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required placeholder="admin">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required placeholder="••••••••">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Login</button>
+      </form>
+
+      <!-- Back to Home -->
+      <div class="back-link">
+        <a href="index.html">← Back to Home</a>
+      </div>
+
+      <!-- Demo Credentials Hint -->
+      
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    /**
+     * Handles admin login form submission
+     * @param {Event} event - Form submit event
+     */
+    function handleLogin(event) {
+      event.preventDefault();
+
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const errorDiv = document.getElementById('error-message');
+
+      // Clear previous errors
+      errorDiv.style.display = 'none';
+
+      // Attempt login
+      if (adminLogin(username, password)) {
+        // Login successful - redirect to admin panel
+        window.location.href = 'admin.html';
+      } else {
+        // Login failed - show error
+        errorDiv.textContent = 'Invalid username or password. Please try again.';
+        errorDiv.style.display = 'block';
+        document.getElementById('password').value = '';
+      }
+    }
+
+    // If already logged in, redirect to admin panel
+    if (isAdminLoggedIn()) {
+      window.location.href = 'admin.html';
+    }
+  </script>
+</body>
+</html>
